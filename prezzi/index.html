@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bollette e trasporti spingono i prezzi, Firenze sotto la media – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>.rows.wait{min-height:400px}.row{grid-template-columns:minmax(0,40%) 1fr}.row.gen{font-weight:700}
+.row:has(.fi) .track{height:40px}.fi{position:absolute;top:22px;height:14px;transition:opacity .3s}.fi i{position:absolute;left:-5px;top:2px;width:10px;height:10px;background:var(--bg);border:2px solid var(--ink);border-radius:50%;box-sizing:border-box}
+.fi em{position:absolute;left:8px;top:0;font:600 10px var(--sans);font-style:normal;white-space:nowrap;background:var(--bg);padding:0 2px}.fi.off{opacity:0}
+.tgl{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:14px;cursor:pointer}
+.rows .row{padding:9px 0}</style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">Bollette e trasporti spingono i prezzi, Firenze sotto la media</h1><p class="r-sub">Variazione dei prezzi al consumo tra novembre 2025 e novembre 2026, per voce di spesa, in percentuale</p></header>
+<svg class='art' viewBox='0 0 320 92' aria-hidden='true'><circle class='snow' cx='128' cy='4' r='2' style='animation-delay:0.0s'/><circle class='snow' cx='60' cy='4' r='2.5' style='animation-delay:0.7s'/><circle class='snow' cx='210' cy='4' r='2' style='animation-delay:1.4s'/><circle class='snow' cx='87' cy='4' r='1.5' style='animation-delay:2.1s'/><circle class='snow' cx='42' cy='4' r='1.5' style='animation-delay:2.8s'/><circle class='snow' cx='213' cy='4' r='2.5' style='animation-delay:3.5s'/><circle class='snow' cx='156' cy='4' r='1.5' style='animation-delay:4.2s'/><circle class='snow' cx='121' cy='4' r='2.5' style='animation-delay:4.9s'/><circle class='snow' cx='282' cy='4' r='2' style='animation-delay:5.6s'/><path d='M6 86H314' class='ln'/><g transform='translate(70 8)'><path d='M0 0v18' class='ln'/><g class='swing'><path d='M-18 18h36l6 10v36h-48V28z' style='fill:var(--red-5)' class='ln'/><circle cx='0' cy='26' r='3' class='ln'/><text x='0' y='52' text-anchor='middle' style='font:700 13px var(--sans);fill:var(--red-2)'>+5,5%</text></g></g>
+<g transform='translate(170 34)'><path d='M16 46c-12 0-16-10-10-20 4-6 2-12 2-12 8 4 10 10 10 10s2-6 0-12c10 6 14 16 10 24-2 6-6 10-12 10z' class='flick' style='fill:var(--red-3)'/></g>
+<g transform='translate(236 30)'><path d='M14 0a14 14 0 0 1 8 25v7h-16v-7a14 14 0 0 1 8-25z' class='ln' style='fill:var(--blue-5)'/><path d='M8 38h12M10 44h8' class='ln'/><path d='M14 -10v5M-4 0l4 3M32 0l-4 3' class='ln pulse'/></g></svg><div class="r-big"><span class="r-big__num" style="color:var(--red)" id="bn">5,5%</span><span class="r-big__label">l’aumento dei prezzi in Italia in un anno. A Firenze, 4,4%</span></div>
+<label class="tgl"><input type="checkbox" id="fi" checked> Mostra Firenze</label>
+<div class="rows" id="rows"></div>
+<p class="detail" id="det" aria-live="polite">Tocca una voce per sapere cosa c’è dentro.</p>
+<p class="r-note">Dati provvisori Istat: quelli definitivi escono il 16 dicembre. Per Firenze il Comune ha diffuso tre voci.</p>
+<footer class="r-foot"><span>Fonte: Istat, Prezzi al consumo, novembre 2026 (dati provvisori); Firenze: ufficio statistica del Comune, citato dalla Nazione</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+R.loadCSV("../data/prezzi.csv").then(function(rows){
+var D={"Casa, acqua, luce e gas":"Comprende bollette di luce e gas, acqua e affitti. L’energia nel complesso è salita del 32,4%, il gas sul mercato libero del 42,1%.","Trasporti":"Carburanti, auto, biglietti. Il gasolio per i mezzi di trasporto costa il 32% in più di un anno fa, la benzina il 14,9%.","Prodotti alimentari e bevande analcoliche":"La spesa al supermercato. Frutta, verdura, carne e pesce freschi salgono del 7,6%, gli alimentari confezionati sono fermi.","Ristoranti e alloggi":"Pasti fuori casa, bar e alberghi. Tra ottobre e novembre i prezzi degli alloggi sono scesi del 12,3%.","Indice generale":"La media di tutte le voci, pesate per quanto contano nella spesa delle famiglie."};
+var fi=true,box=$("#rows"),mx=d3.max(rows,function(r){return R.num(r.Italia)});
+function draw(play){box.innerHTML="";rows.forEach(function(r,i){var v=R.num(r.Italia),f=R.num(r.Firenze),e=document.createElement("div");e.className="row"+(i===0?" gen":"");e.tabIndex=0;
+ e.innerHTML="<span>"+r.Voce+"</span><div class='track'><div class='bar' style='width:0;background:var("+(i===1?"--red":i===0?"--ink":"--blue")+")'></div><span class='val' style='left:0'>+"+R.fmt(v,1)+"%</span>"+(f!=null?"<span class='fi"+(fi?"":" off")+"' style='left:"+(f/mx*82)+"%'><i></i><em>Firenze "+R.fmt(f,1).replace(",0","")+"%</em></span>":"")+"</div>";
+ box.appendChild(e);var b=e.querySelector(".bar"),l=e.querySelector(".val");setTimeout(function(){b.style.width=(v/mx*82)+"%";l.style.left="calc("+(v/mx*82)+"% + 6px)"},play?60+i*60:0);
+ e.onclick=function(){$("#det").innerHTML="<b>"+r.Voce+": +"+R.fmt(v,1)+"%</b>"+(f!=null?" (Firenze +"+R.fmt(f,1).replace(",0","")+"%)":"")+". "+(D[r.Voce]||"")};
+});R.scheduleHeight()}
+box.classList.add("wait");R.onFirstView(box,function(){box.classList.remove("wait");draw(true)});
+$("#fi").onchange=function(){fi=this.checked;[].forEach.call(document.querySelectorAll(".fi"),function(x){x.classList.toggle("off",!fi)})};
+}).catch(function(e){R.fail("#rows",e)});
+})();
+</script>
+</body>
+</html>

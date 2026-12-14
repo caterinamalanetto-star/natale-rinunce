@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al ristorante per le feste, sette su dieci con lo stesso budget del 2025 – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>#view.wait{min-height:320px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:16px 0 10px}.key span{cursor:pointer;display:inline-flex;align-items:center;gap:6px}.key i{width:12px;height:12px;border-radius:50%}
+.tables{display:flex;flex-direction:column;gap:14px;align-items:center}.tab{width:100%;max-width:520px}
+.side{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:0 4px}.side.dn{transform:scaleY(-1)}
+.s{display:block;cursor:pointer;animation:sit .45s cubic-bezier(.3,1.4,.5,1) both;transition:opacity .3s}.s svg{display:block;width:100%;max-width:26px;height:auto;margin:auto}.s.dim{opacity:.18}
+.side.dn .s svg{transform:scaleY(-1)}
+@keyframes sit{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-items:center;background:var(--grey-5);border-radius:8px;padding:6px 4px;margin:3px 0}
+.plate{display:block;width:62%;aspect-ratio:1;margin:auto;border-radius:50%;background:var(--tip-bg);box-shadow:0 0 0 2px var(--grey-4) inset}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.card{border:1px solid var(--rule);border-radius:12px;padding:12px;background:var(--tip-bg)}
+.card b{display:block;font:700 30px/1.1 var(--sans);color:var(--blue);font-variant-numeric:tabular-nums}.card span{font-size:12px;color:var(--ink-2)}
+@media (max-width:519px){.cards{grid-template-columns:1fr}.card b{font-size:24px}}</style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">Al ristorante per le feste, sette su dieci con lo stesso budget del 2025</h1><p class="r-sub">Intenzioni di spesa per pranzi e cene al ristorante tra dicembre e l’Epifania. Ogni posto a tavola vale una persona su 100</p></header>
+<svg class='art' viewBox='0 0 320 92' aria-hidden='true'><circle class='snow' cx='128' cy='4' r='2' style='animation-delay:0.0s'/><circle class='snow' cx='60' cy='4' r='2.5' style='animation-delay:0.7s'/><circle class='snow' cx='210' cy='4' r='2' style='animation-delay:1.4s'/><circle class='snow' cx='87' cy='4' r='1.5' style='animation-delay:2.1s'/><circle class='snow' cx='42' cy='4' r='1.5' style='animation-delay:2.8s'/><circle class='snow' cx='213' cy='4' r='2.5' style='animation-delay:3.5s'/><circle class='snow' cx='156' cy='4' r='1.5' style='animation-delay:4.2s'/><circle class='snow' cx='121' cy='4' r='2.5' style='animation-delay:4.9s'/><circle class='snow' cx='282' cy='4' r='2' style='animation-delay:5.6s'/><path d='M6 86H314' class='ln'/><rect x='40' y='52' width='240' height='10' rx='3' style='fill:var(--grey-4)'/><path d='M60 62v24M260 62v24' class='ln thick'/>
+<g transform='translate(110 36)'><rect x='-2' y='6' width='4' height='12' style='fill:var(--grey-5)' class='ln'/><path d='M0 6c-4-4-2-8 0-10 2 2 4 6 0 10z' class='flick' style='fill:var(--red-3);animation-delay:0.0s'/></g><g transform='translate(160 36)'><rect x='-2' y='6' width='4' height='12' style='fill:var(--grey-5)' class='ln'/><path d='M0 6c-4-4-2-8 0-10 2 2 4 6 0 10z' class='flick' style='fill:var(--red-3);animation-delay:0.3s'/></g><g transform='translate(210 36)'><rect x='-2' y='6' width='4' height='12' style='fill:var(--grey-5)' class='ln'/><path d='M0 6c-4-4-2-8 0-10 2 2 4 6 0 10z' class='flick' style='fill:var(--red-3);animation-delay:0.6s'/></g><ellipse cx='70' cy='50' rx='12' ry='3' style='fill:var(--tip-bg)' class='ln'/><ellipse cx='135' cy='50' rx='12' ry='3' style='fill:var(--tip-bg)' class='ln'/><ellipse cx='185' cy='50' rx='12' ry='3' style='fill:var(--tip-bg)' class='ln'/><ellipse cx='250' cy='50' rx='12' ry='3' style='fill:var(--tip-bg)' class='ln'/><g transform='translate(70 22)' class='bob' style='animation-delay:0.0s'><circle r='7' style='fill:var(--grey-3)'/><path d='M-9 26v-10a9 9 0 0 1 18 0v10' style='fill:var(--grey-3)'/></g><g transform='translate(135 22)' class='bob' style='animation-delay:0.4s'><circle r='7' style='fill:var(--grey-3)'/><path d='M-9 26v-10a9 9 0 0 1 18 0v10' style='fill:var(--grey-3)'/></g><g transform='translate(185 22)' class='bob' style='animation-delay:0.8s'><circle r='7' style='fill:var(--red)'/><path d='M-9 26v-10a9 9 0 0 1 18 0v10' style='fill:var(--red)'/></g><g transform='translate(250 22)' class='bob' style='animation-delay:1.2000000000000002s'><circle r='7' style='fill:var(--blue)'/><path d='M-9 26v-10a9 9 0 0 1 18 0v10' style='fill:var(--blue)'/></g></svg><div class="seg" id="seg"><button data-v="Budget" aria-pressed="true">Quanto spenderanno</button><button data-v="Scelta" aria-pressed="false">Cosa conta nella scelta</button></div>
+<div id="view"></div>
+<p class="detail" id="det" aria-live="polite"></p>
+<p class="r-chart__head" style="margin-top:28px">Il pranzo di Natale dell’anno scorso</p><p class="r-chart__sub">Stime Fipe-Confcommercio per il 25 dicembre 2025. Quelle per il 2026 non sono ancora uscite</p>
+<div class="cards" id="cards"><div class="card"><b data-v="5.5" data-d="1">0</b><span>milioni di persone al ristorante</span></div><div class="card"><b data-v="82" data-d="0">0</b><span>euro a testa, bevande incluse</span></div><div class="card"><b data-v="451" data-d="0">0</b><span>milioni di euro di giro d’affari</span></div></div>
+<footer class="r-foot"><span>Fonte: TheFork, Osservatorio sulle feste 2026; Fipe-Confcommercio, Natale 2025; Istat, novembre 2026</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+R.loadCSV("../data/ristoranti.csv").then(function(rows){
+var view=$("#view"),det=$("#det"),cur="Budget",B=rows.filter(function(r){return r.Gruppo==="Budget"}),col=["var(--grey-4)","var(--red)","var(--blue)"];
+function seat(c){return "<svg viewBox='0 0 20 26'><circle cx='10' cy='6' r='5' style='fill:"+c+"'/><path d='M2 25v-8a8 8 0 0 1 16 0v8z' style='fill:"+c+"'/></svg>"}
+function budget(){var seats=[];B.forEach(function(r,k){for(var i=0;i<R.num(r.Valore);i++)seats.push(k)});
+ var html="<div class='key'>"+B.map(function(r,k){return "<span><i style='background:"+col[k]+"'></i>"+r.Voce+" <b>"+r.Valore+"%</b></span>"}).join("")+"</div><div class='tables'>";
+ for(var t=0;t<5;t++){html+="<div class='tab'><div class='side'>";for(var j=0;j<10;j++)html+="<span class='s' data-i='"+(t*20+j)+"'></span>";html+="</div><div class='board'>"+new Array(11).join("<i class='plate'></i>")+"</div><div class='side dn'>";for(j=10;j<20;j++)html+="<span class='s' data-i='"+(t*20+j)+"'></span>";html+="</div></div>"}
+ view.innerHTML=html+"</div>";var ss=view.querySelectorAll(".s");
+ [].forEach.call(ss,function(s){var i=+s.dataset.i,k=seats[i];s.innerHTML=seat(col[k]);s.dataset.k=k;s.style.animationDelay=(R.reduced?0:i*18)+"ms";s.onclick=function(){pick(k)}});
+ [].forEach.call(view.querySelectorAll(".key span"),function(s,k){s.onclick=function(){pick(k)}});
+ det.textContent="Tocca un commensale o una voce della legenda. Dati: sondaggio TheFork su oltre 5.000 persone, il 72% delle quali prevede di andare al ristorante durante le feste.";}
+function pick(k){[].forEach.call(view.querySelectorAll(".s"),function(s){s.classList.toggle("dim",+s.dataset.k!==k)});
+ det.innerHTML=["<b>71 su 100</b> terranno lo stesso budget del 2025. Con i prezzi dei ristoranti saliti del 2,2% in un anno secondo l’Istat, a parità di spesa si mangia un po’ meno.","<b>18 su 100</b> pensano di spendere meno dell’anno scorso.","<b>11 su 100</b> spenderanno di più."][k]}
+function scelta(){var S=rows.filter(function(r){return r.Gruppo==="Scelta"});view.innerHTML="<div class='rows'>"+S.map(function(r,i){return "<div class='row' tabindex='0'><span>"+r.Voce+"</span><div class='track'><div class='bar' style='width:0;background:var("+(i===1?"--red":"--blue")+")'></div><span class='val' style='left:0'>"+r.Valore+"%</span></div></div>"}).join("")+"</div>";
+ setTimeout(function(){[].forEach.call(view.querySelectorAll(".row"),function(e,i){var v=R.num(S[i].Valore);e.querySelector(".bar").style.width=(v*.85)+"%";e.querySelector(".val").style.left="calc("+(v*.85)+"% + 6px)"})},40);
+ det.textContent="Quota di intervistati che indica ciascun fattore come decisivo. Il prezzo è il secondo, dopo la qualità del cibo.";}
+function show(v){cur=v;[].forEach.call(document.querySelectorAll("#seg button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});(v==="Budget"?budget:scelta)();R.scheduleHeight()}
+[].forEach.call(document.querySelectorAll("#seg button"),function(b){b.onclick=function(){show(b.dataset.v)}});
+view.classList.add("wait");R.onFirstView(view,function(){view.classList.remove("wait");show("Budget")});
+R.onFirstView($("#cards"),function(){[].forEach.call(document.querySelectorAll("#cards b"),function(b){R.countUp(d3.select(b),+b.dataset.v,function(x){return R.fmt(x,+b.dataset.d)},"play")})});
+}).catch(function(e){R.fail("#view",e)});
+})();
+</script>
+</body>
+</html>

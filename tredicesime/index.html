@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tredicesime da record, ma a dicembre le famiglie spendono come un anno fa – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>.tp{display:flex;flex-wrap:wrap;gap:32px;margin-top:18px}.tp__p{flex:1 1 260px}.tp__p .r-chart__sub{margin-bottom:0}</style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">Tredicesime da record, ma a dicembre le famiglie spendono come un anno fa</h1><p class="r-sub">Tredicesime nette destinate ai consumi, in miliardi di euro correnti, e spesa media di una famiglia a dicembre, in euro a prezzi 2026</p></header>
+<svg class='art' viewBox='0 0 320 92' aria-hidden='true'><circle class='snow' cx='128' cy='4' r='2' style='animation-delay:0.0s'/><circle class='snow' cx='60' cy='4' r='2.5' style='animation-delay:0.7s'/><circle class='snow' cx='210' cy='4' r='2' style='animation-delay:1.4s'/><circle class='snow' cx='87' cy='4' r='1.5' style='animation-delay:2.1s'/><circle class='snow' cx='42' cy='4' r='1.5' style='animation-delay:2.8s'/><circle class='snow' cx='213' cy='4' r='2.5' style='animation-delay:3.5s'/><circle class='snow' cx='156' cy='4' r='1.5' style='animation-delay:4.2s'/><circle class='snow' cx='121' cy='4' r='2.5' style='animation-delay:4.9s'/><circle class='snow' cx='282' cy='4' r='2' style='animation-delay:5.6s'/><path d='M6 86H314' class='ln'/><g transform='translate(30 34)'><rect width='70' height='46' rx='4' class='ln fill'/><path d='M0 2l35 24 35-24' class='ln'/><text x='35' y='40' text-anchor='middle' style='font:700 14px var(--serif);fill:var(--blue)'>13ª</text></g>
+<g class='arc' style='animation-delay:0.0s'><circle cx='96' cy='40' r='7' style='fill:var(--blue-4)'/><text x='96' y='44' text-anchor='middle' style='font:700 9px var(--sans);fill:var(--blue-1)'>€</text></g><g class='arc' style='animation-delay:0.6s'><circle cx='96' cy='40' r='7' style='fill:var(--blue-4)'/><text x='96' y='44' text-anchor='middle' style='font:700 9px var(--sans);fill:var(--blue-1)'>€</text></g><g class='arc' style='animation-delay:1.2s'><circle cx='96' cy='40' r='7' style='fill:var(--blue-4)'/><text x='96' y='44' text-anchor='middle' style='font:700 9px var(--sans);fill:var(--blue-1)'>€</text></g><g class='arc' style='animation-delay:1.7999999999999998s'><circle cx='96' cy='40' r='7' style='fill:var(--blue-4)'/><text x='96' y='44' text-anchor='middle' style='font:700 9px var(--sans);fill:var(--blue-1)'>€</text></g><g class='arc' style='animation-delay:2.4s'><circle cx='96' cy='40' r='7' style='fill:var(--blue-4)'/><text x='96' y='44' text-anchor='middle' style='font:700 9px var(--sans);fill:var(--blue-1)'>€</text></g><g transform='translate(232 30)'><path d='M4 16h52l-4 40H8z' class='ln fill'/><path d='M18 16v-6a12 12 0 0 1 24 0v6' class='ln'/><text x='30' y='44' text-anchor='middle' style='font:600 10px var(--sans);fill:var(--ink-2)'>1.922 €</text></g></svg><div class="r-big"><span class="r-big__num" id="bn">48,6</span><span class="r-big__unit">miliardi</span><span class="r-big__label">di tredicesime andranno ai consumi, la cifra più alta di sempre. Ma la spesa di una famiglia a dicembre resta ferma</span></div>
+<div class="tp" id="tp"></div>
+<p class="detail" id="det" aria-live="polite">Passa sopra un anno o toccalo per i dettagli.</p>
+<p class="r-note">Il 2026 è una stima. Gli anni mostrati sono quelli pubblicati da Confcommercio: mancano quelli tra il 2008 e il 2019 e tra il 2019 e il 2023. La spesa delle famiglie è calcolata a prezzi costanti, cioè tolto l’effetto dell’inflazione.</p>
+<footer class="r-foot"><span>Fonte: Confcommercio, comunicato 216/2026 (elaborazioni Ufficio studi su dati Istat e Inps)</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+R.loadCSV("../data/tredicesime.csv").then(function(rows){
+var d=rows.map(function(r){return {y:r.Anno,t:R.num(r["Tredicesime nette (mld)"]),c:R.num(r["Destinate ai consumi (mld)"]),f:R.num(r["Spesa media famiglia a dicembre (euro 2026)"])}}),sel=d.length-1;
+R.countUp(d3.select("#bn"),d[sel].c,function(v){return R.fmt(v,1)},"play");
+var det=$("#det");
+function info(i){var r=d[i],p=d[i-1];det.innerHTML="<b>"+r.y+"</b>: tredicesime nette per "+R.fmt(r.t,1)+" miliardi, di cui "+R.fmt(r.c,1)+" ai consumi. Una famiglia spende a dicembre in media <b>"+R.fmt(r.f)+" euro</b> a prezzi di oggi"+(p?", "+(r.f-p.f>=0?"+":"")+R.fmt(r.f-p.f)+" euro rispetto al "+p.y+".":".")}
+R.responsive("#tp",function(w,phase){
+ var box=d3.select("#tp").html(""),narrow=w<560,pw=narrow?w:(w-32)/2,h=230,m={t:34,r:6,b:26,l:6};
+ [["c","Tredicesime destinate ai consumi","miliardi di euro","var(--blue)","var(--blue-4)",function(v){return R.fmt(v,1)}],["f","Spesa media di una famiglia a dicembre","euro a prezzi 2026","var(--red)","var(--grey-4)",function(v){return R.fmt(v)}]].forEach(function(cfg,k){
+  var wrap=box.append("div").attr("class","tp__p");wrap.append("p").attr("class","r-chart__head").text(cfg[1]);wrap.append("p").attr("class","r-chart__sub").text(cfg[2]);
+  var svg=wrap.append("svg").attr("width",pw).attr("height",h).attr("role","img").attr("aria-label",cfg[1]+": da "+cfg[5](d[0][cfg[0]])+" nel "+d[0].y+" a "+cfg[5](d[d.length-1][cfg[0]])+" nel "+d[d.length-1].y);
+  var x=d3.scaleBand().domain(d.map(function(r){return r.y})).range([m.l,pw-m.r]).paddingInner(.28),y=d3.scaleLinear().domain([0,d3.max(d,function(r){return r[cfg[0]]})*1.08]).range([h-m.b,m.t]);
+  svg.append("line").attr("class","baseline").attr("x1",m.l).attr("x2",pw-m.r).attr("y1",y(0)).attr("y2",y(0));
+  var g=svg.selectAll("g.b").data(d).join("g").attr("class","b").style("cursor","pointer");
+  var bars=g.append("path").style("fill",function(r,i){return i===d.length-1?cfg[3]:cfg[4]});
+  R.enter(bars,phase,function(s){s.attr("d",function(r){return R.barPathV(x(r.y),y(0),x.bandwidth(),0,2)})},function(s){s.attr("d",function(r){return R.barPathV(x(r.y),y(r[cfg[0]]),x.bandwidth(),y(0)-y(r[cfg[0]]),2)})},k*250);
+  g.append("text").attr("class","val-label").attr("x",function(r){return x(r.y)+x.bandwidth()/2}).attr("y",function(r){return y(r[cfg[0]])-6}).attr("text-anchor","middle").style("font-size",narrow?"11px":"12px").text(function(r){return cfg[5](r[cfg[0]])});
+  g.append("text").attr("x",function(r){return x(r.y)+x.bandwidth()/2}).attr("y",h-8).attr("text-anchor","middle").style("font-size","12px").style("fill","var(--ink-2)").text(function(r){return narrow?"’"+r.y.slice(2):r.y});
+  g.append("rect").attr("x",function(r){return x(r.y)-4}).attr("width",x.bandwidth()+8).attr("y",0).attr("height",h).style("fill","transparent");
+  g.on("pointerenter click",function(e,r){sel=d.indexOf(r);hi()});
+ });
+ function hi(){box.selectAll("g.b").style("opacity",function(r){return d.indexOf(r)===sel?1:.35});info(sel)}
+ hi();
+});
+}).catch(function(e){R.fail("#tp",e)});
+})();
+</script>
+</body>
+</html>

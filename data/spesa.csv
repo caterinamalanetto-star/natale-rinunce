@@ -1,0 +1,13 @@
+Id;Prodotto;Categoria;Variazione;Fonte
+panettone;Panettone e pandoro;Alimentari lavorati;-0,1;Istat
+salumi;Salumi;Alimentari lavorati;-0,1;Istat
+tortellini;Tortellini;Alimentari lavorati;-0,1;Istat
+cappone;Cappone o arrosto;Alimentari non lavorati (carne fresca);7,6;Istat
+pesce;Pesce per la Vigilia;Alimentari non lavorati (pesce fresco);7,6;Istat
+verdure;Verdure;Alimentari non lavorati (verdura fresca);7,6;Istat
+mandarini;Mandarini;Frutta e frutta a guscio;6,5;Istat
+noci;Frutta secca;Frutta e frutta a guscio;6,5;Istat
+spumante;Spumante;Bevande alcoliche e tabacchi;2,4;Istat
+forno;Forno e fornelli a gas;Gas, mercato libero;42,1;Istat
+luce;Luci dell'albero;Elettricità, mercato libero;38,4;Istat
+ristorante;Pranzo al ristorante;Pasti nei ristoranti tradizionali (settembre);2,6;Fipe

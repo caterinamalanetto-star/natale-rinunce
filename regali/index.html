@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mezzo miliardo in meno per i regali di Natale – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>.gifts{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:14px;max-width:560px}
+@media (max-width:519px){.gifts{grid-template-columns:repeat(10,1fr)}}
+.gift svg{display:block;width:100%;height:auto}.gift .gb{fill:var(--blue-4)}.gift .gl{fill:var(--blue-3)}.gift .gr{stroke:var(--blue-1);stroke-width:2}
+.gifts.wait .gift{opacity:0}.gifts.in .gift{animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.6)}to{opacity:1;transform:none}}
+.gift{transition:transform .9s cubic-bezier(.5,0,.6,1),opacity .9s}.gift.lost .gb{fill:var(--red-4)}.gift.lost .gl{fill:var(--red-3)}.gift.lost .gr{stroke:var(--red-1)}
+.gift.gone{transform:translateY(-60px) rotate(25deg) scale(.5);opacity:0;transition-delay:.5s}
+.pc{margin-top:12px}.pc__r{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;gap:10px;margin:6px 0;font-size:14px}.pc__r b{font-variant-numeric:tabular-nums;text-align:right}
+.pc__t{height:20px;background:var(--rule);border-radius:3px}.pc__b{height:100%;background:var(--grey-3);border-radius:0 3px 3px 0;transition:width .7s cubic-bezier(.2,.8,.2,1)}.pc__b.now{background:var(--blue)}
+.pc__n{font-size:13px;color:var(--ink-2);margin:6px 0 0}
+.cl{margin-top:12px}.cl__l{font-size:13px;margin-bottom:2px}.cl__l small{color:var(--ink-2)}</style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">Mezzo miliardo in meno per i regali di Natale</h1><p class="r-sub">Spesa per i regali di Natale stimata da Confcommercio. Ogni pacchetto vale 100 milioni di euro</p></header>
+<svg class='art' viewBox='0 0 320 92' aria-hidden='true'><circle class='snow' cx='128' cy='4' r='2' style='animation-delay:0.0s'/><circle class='snow' cx='60' cy='4' r='2.5' style='animation-delay:0.7s'/><circle class='snow' cx='210' cy='4' r='2' style='animation-delay:1.4s'/><circle class='snow' cx='87' cy='4' r='1.5' style='animation-delay:2.1s'/><circle class='snow' cx='42' cy='4' r='1.5' style='animation-delay:2.8s'/><circle class='snow' cx='213' cy='4' r='2.5' style='animation-delay:3.5s'/><circle class='snow' cx='156' cy='4' r='1.5' style='animation-delay:4.2s'/><circle class='snow' cx='121' cy='4' r='2.5' style='animation-delay:4.9s'/><circle class='snow' cx='282' cy='4' r='2' style='animation-delay:5.6s'/><path d='M6 86H314' class='ln'/><g transform='translate(120 26)'><rect x='0' y='22' width='80' height='38' rx='4' style='fill:var(--blue-4)'/><path d='M40 22v38' style='stroke:var(--red);stroke-width:6'/><g class='lift'><rect x='-4' y='12' width='88' height='12' rx='3' style='fill:var(--blue-3)'/><path d='M40 12v12' style='stroke:var(--red);stroke-width:6'/><path d='M40 12c-6-14-24-12-18-2s18 2 18 2c0 0 12 8 18-2s-12-12-18 2' style='fill:none;stroke:var(--red);stroke-width:3'/></g></g>
+<g transform='translate(232 50)' class='f'><rect width='30' height='30' rx='3' style='fill:var(--grey-4)'/><path d='M15 0v30' style='stroke:var(--grey-2);stroke-width:4'/></g><g transform='translate(60 56)' class='bob'><rect width='24' height='24' rx='3' style='fill:var(--grey-5)'/><path d='M12 0v24' style='stroke:var(--grey-3);stroke-width:4'/></g></svg><div class="seg" id="seg"><button data-y="2025" aria-pressed="false">2025</button><button data-y="2026" aria-pressed="true">2026</button></div>
+<div class="gifts__big"><div class="r-big"><span class="r-big__num" id="tot">8,4</span><span class="r-big__unit">miliardi</span><span class="r-big__label" id="totl">la spesa per i regali nel 2026, contro gli 8,9 del 2025</span></div></div>
+<div class="gifts" id="gifts" role="img" aria-label="Spesa per i regali: 8,9 miliardi nel 2025, 8,4 nel 2026"></div>
+<p class="r-chart__head" style="margin-top:28px">Quanto spende ognuno</p><p class="r-chart__sub">Spesa media a testa per i regali, in euro</p>
+<div class="seg" id="seg2"><button data-v="n" aria-pressed="true">Euro correnti</button><button data-v="r" aria-pressed="false">Tenendo conto dell’inflazione</button></div>
+<div id="pc" class="pc"></div>
+<p class="r-chart__head" style="margin-top:28px">Il clima delle feste</p><p class="r-chart__sub">Quote di italiani, in percentuale. Pallino vuoto: 2025, pieno: 2026</p>
+<div id="clima"></div>
+<p class="r-note">Le variazioni del clima sono di uno o due punti: Confcommercio stessa le giudica poco significative sul piano statistico.</p>
+<footer class="r-foot"><span>Fonte: Confcommercio, comunicato 216/2026; indagine Confcommercio-Format Research «Natale 2026»</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+Promise.all([R.loadCSV("../data/regali.csv"),R.loadCSV("../data/clima.csv")]).then(function(res){
+var reg=res[0],cl=res[1],tot={"2025":R.num(reg[0]["2025"]),"2026":R.num(reg[0]["2026"])},n25=Math.round(tot["2025"]*10),n26=Math.round(tot["2026"]*10),G=$("#gifts"),GIFT="<svg viewBox='0 0 24 24'><rect x='3' y='9' width='18' height='13' rx='2' class='gb'/><rect x='2' y='6' width='20' height='5' rx='1.500' class='gl'/><path d='M12 6v16' class='gr'/><path d='M12 6c-2-4-7-4-6-1s6 1 6 1c0 0 5 2 6-1s-4-3-6 1' class='gr' fill='none'/></svg>",year="2026";
+for(var i=0;i<n25;i++){var s=document.createElement("span");s.className="gift";s.innerHTML=GIFT;s.style.animationDelay=(R.reduced?0:i*12)+"ms";G.appendChild(s)}
+var gs=G.querySelectorAll(".gift");
+function show(y,first){year=y;[].forEach.call(document.querySelectorAll("#seg button"),function(b){b.setAttribute("aria-pressed",b.dataset.y===y)});
+ [].forEach.call(gs,function(g,i){g.classList.toggle("gone",y==="2026"&&i>=n26);g.classList.toggle("lost",y==="2026"&&i>=n26)});
+ var o=+$("#tot").textContent.replace(",","."),t=tot[y];if(first)o=0;
+ d3.select("#tot").transition().duration(R.reduced?0:700).tween("text",function(){var f=d3.interpolateNumber(o,t),n=this;return function(k){n.textContent=R.fmt(f(k),1)}});
+ $("#totl").textContent=y==="2026"?"la spesa per i regali nel 2026, contro gli 8,9 del 2025. I pacchetti rossi che volano via sono i 500 milioni in meno":"la spesa per i regali nel 2025";
+}
+G.classList.add("wait");R.onFirstView(G,function(){G.classList.remove("wait");G.classList.add("in");show("2025",true);setTimeout(function(){show("2026")},R.reduced?0:n25*12+900)});
+[].forEach.call(document.querySelectorAll("#seg button"),function(b){b.onclick=function(){show(b.dataset.y)}});
+var pc={n:[R.num(reg[1]["2025"]),R.num(reg[1]["2026"])],r:[R.num(reg[2]["2025"]),R.num(reg[2]["2026"])]};
+function drawPc(v){[].forEach.call(document.querySelectorAll("#seg2 button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});
+ var a=pc[v],mx=230;$("#pc").innerHTML=["2025","2026"].map(function(y,i){return "<div class='pc__r'><span>"+y+"</span><div class='pc__t'><div class='pc__b"+(i?" now":"")+"' style='width:"+(a[i]/mx*100)+"%'></div></div><b>"+R.fmt(a[i])+" €</b></div>"}).join("")+"<p class='pc__n'>"+(v==="n"?"In euro correnti la differenza è di "+R.fmt(a[0]-a[1])+" euro.":"A prezzi di oggi, i "+R.fmt(pc.n[0])+" euro del 2025 valgono "+R.fmt(a[0])+": la spesa a testa scende di "+R.fmt(a[0]-a[1])+" euro.")+"</p>"}
+[].forEach.call(document.querySelectorAll("#seg2 button"),function(b){b.onclick=function(){drawPc(b.dataset.v)}});drawPc("n");
+R.responsive("#clima",function(w,phase){var box=d3.select("#clima").html("");cl.forEach(function(r,k){var a=R.num(r["2025"]),b=R.num(r["2026"]);
+ var row=box.append("div").attr("class","cl");row.append("div").attr("class","cl__l").html(r.Indicatore+" <b>"+R.fmt(b,1)+"%</b> <small>("+(b-a>0?"+":"")+R.fmt(b-a,1)+" punti)</small>");
+ var W=w,svg=row.append("svg").attr("width",W).attr("height",26),x=d3.scaleLinear().domain([0,100]).range([6,W-6]);
+ svg.append("line").attr("x1",x(0)).attr("x2",x(100)).attr("y1",13).attr("y2",13).style("stroke","var(--rule)").style("stroke-width",6).style("stroke-linecap","round");
+ [0,50,100].forEach(function(t){svg.append("text").attr("x",x(t)).attr("y",26).attr("text-anchor",t?t===100?"end":"middle":"start").style("font-size","10px").style("fill","var(--ink-2)")});
+ svg.append("circle").attr("cx",x(a)).attr("cy",13).attr("r",6).style("fill","var(--bg)").style("stroke","var(--grey-3)").style("stroke-width",2);
+ var dot=svg.append("circle").attr("cy",13).attr("r",6).style("fill",b>a&&k===0||b<a&&k>0?"var(--red)":"var(--blue)");
+ R.enter(dot,phase,function(s){s.attr("cx",x(a))},function(s){s.attr("cx",x(b))},300+k*200);
+});});
+}).catch(function(e){R.fail("#gifts",e)});
+})();
+</script>
+</body>
+</html>

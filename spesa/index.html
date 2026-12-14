@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La lista della spesa di Natale, prodotto per prodotto – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>.shop{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:18px;align-items:start}
+@media (max-width:639px){.shop{grid-template-columns:1fr}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:10px;border-radius:14px;background:var(--grey-5)}
+.it{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;border:1px solid var(--rule);border-radius:12px;background:var(--tip-bg);color:var(--ink);font:500 12px/1.2 var(--sans);cursor:grab;user-select:none;-webkit-user-select:none;animation:shelfin .6s cubic-bezier(.3,1.4,.5,1) both}
+.it:hover{border-color:var(--ink-2);transform:translateY(-2px)}.it:active{cursor:grabbing}
+.it__i{display:block;width:52px;height:52px;touch-action:none;animation:float 3.2s ease-in-out infinite}.it:nth-child(2n) .it__i{animation-delay:-1.2s}.it:nth-child(3n) .it__i{animation-delay:-2s}
+.it__n{text-align:center;min-height:2.4em;display:flex;align-items:center}
+.it__v{font-weight:700;font-size:12px;padding:1px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
+.flat{color:var(--ink-2);background:var(--grey-5)}.mild{color:var(--blue-1);background:var(--blue-5)}.warm{color:var(--red-2);background:var(--red-5)}.hot{color:#fff;background:var(--red)}
+.li__now.flat,.li__now.mild,.li__now.warm,.li__now.hot{background:none}.li__now.hot,.li__now.warm{color:var(--red)}.li__now.mild{color:var(--blue)}
+.it.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(.88)}}
+@keyframes shelfin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ghost{position:fixed;left:0;top:0;width:68px;height:68px;pointer-events:none;z-index:99;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.list{position:relative;background:#fffdf6;color:#1a1a1a;border-radius:4px 4px 14px 14px;padding:14px 14px 16px;box-shadow:0 1px 0 var(--rule),0 8px 24px rgba(0,0,0,.08);background-image:repeating-linear-gradient(transparent 0 27px,#dfe6f3 27px 28px);background-position:0 44px;transition:transform .2s}
+:root[data-theme="dark"] .list{background-color:#24262a;color:#f2f2f2;background-image:repeating-linear-gradient(transparent 0 27px,#33363b 27px 28px)}
+.list::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1px;background:var(--red-4);opacity:.5}
+.list.hover{transform:rotate(-1deg)}.list.over{box-shadow:0 0 0 3px var(--blue),0 8px 24px rgba(0,0,0,.12)}
+.list__top{display:flex;align-items:center;justify-content:space-between;font:700 italic 20px var(--serif);padding-left:24px}
+.list__top .chip{padding:4px 10px;font-size:11px}
+.list__drop{margin:10px 0 6px 24px;border:2px dashed var(--grey-4);border-radius:10px;padding:22px 10px;text-align:center;font:italic 15px var(--serif);color:var(--ink-2);animation:breathe 2.4s ease-in-out infinite}
+.list__drop.small{padding:6px;font-size:12px}.list__drop.small br{display:none}
+@keyframes breathe{50%{border-color:var(--blue-3)}}
+#items{list-style:none;margin:0;padding:0 0 0 22px}
+#items li{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"i n x" "i s v";gap:0 8px;align-items:center;padding:6px 0;border-bottom:1px dotted var(--grey-4)}
+#items li.new{animation:write .5s ease}@keyframes write{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.li__i{grid-area:i;width:30px;height:30px}.li__n{grid-area:n;font:italic 15px/1.2 var(--serif)}.li__n small{display:block;font:11px var(--sans);font-style:normal;color:var(--ink-2)}
+.step{grid-area:s;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px}.step button{width:22px;height:22px;border-radius:50%;border:1px solid var(--grey-4);background:none;color:inherit;cursor:pointer;line-height:1}
+.li__now{grid-area:v;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.x{grid-area:x;justify-self:end;border:0;background:none;color:var(--ink-2);font-size:18px;cursor:pointer;line-height:1}
+.rcpt{margin:12px 0 0 22px;padding:10px 12px;background:var(--tip-bg);border:1px solid var(--rule);border-radius:4px;font:13px var(--sans);transform-origin:top;-webkit-mask:linear-gradient(#000 0 0)}
+.rcpt.print{animation:print .6s ease}@keyframes print{from{transform:scaleY(.2);opacity:.3}to{transform:none;opacity:1}}
+.rcpt__r{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--grey-4);font-variant-numeric:tabular-nums}.rcpt__r.big b{font-size:18px;color:var(--red)}
+.rcpt p{margin:8px 0 0;font-size:12px;line-height:1.4}
+.mini{display:none;margin:0;font-size:13px;padding:8px 12px;border-radius:10px;background:var(--blue-5);color:var(--blue-1)}@media (max-width:639px){.mini:not([hidden]){display:block}}
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.ctx div{border-top:3px solid var(--blue);padding-top:6px}.ctx b{display:block;font:700 24px var(--sans)}.ctx span{font-size:12px;color:var(--ink-2);line-height:1.35;display:block}
+@media (max-width:519px){.ctx{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(3,1fr)}}</style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">La lista della spesa di Natale, prodotto per prodotto</h1><p class="r-sub">Trascina nel carrello quello che compri per le feste, o toccalo. Scegli quanto spendevi l’anno scorso e guarda quanto costa oggi</p></header>
+<svg class='art' viewBox='0 0 320 92' aria-hidden='true'><circle class='snow' cx='128' cy='4' r='2' style='animation-delay:0.0s'/><circle class='snow' cx='60' cy='4' r='2.5' style='animation-delay:0.7s'/><circle class='snow' cx='210' cy='4' r='2' style='animation-delay:1.4s'/><circle class='snow' cx='87' cy='4' r='1.5' style='animation-delay:2.1s'/><circle class='snow' cx='42' cy='4' r='1.5' style='animation-delay:2.8s'/><circle class='snow' cx='213' cy='4' r='2.5' style='animation-delay:3.5s'/><circle class='snow' cx='156' cy='4' r='1.5' style='animation-delay:4.2s'/><circle class='snow' cx='121' cy='4' r='2.5' style='animation-delay:4.9s'/><circle class='snow' cx='282' cy='4' r='2' style='animation-delay:5.6s'/><path d='M6 86H314' class='ln'/><g class='roll'><g transform='translate(130 28)'><path d='M0 4h10l8 36h40l8-26H16' class='ln thick'/><circle cx='24' cy='48' r='5' class='ln fill'/><circle cx='52' cy='48' r='5' class='ln fill'/><rect x='22' y='4' width='14' height='18' rx='3' style='fill:var(--blue-3)'/><circle cx='46' cy='14' r='8' style='fill:#f08c2e'/><path d='M28 4l2-8' class='ln'/></g></g></svg><div class="shop">
+<div class="shelf" id="shelf" aria-label="Prodotti"></div>
+<p class="mini" id="mini" hidden></p>
+<div class="list" id="list"><div class="list__top"><b>Lista della spesa</b><button type="button" id="clear" class="chip">Svuota</button></div><div class="list__drop" id="drop"><span>Trascina qui i prodotti<br>o toccali</span></div><ul id="items"></ul>
+<div class="rcpt" id="rcpt" hidden><div class="rcpt__r"><span>Nel 2025 spendevi</span><b id="t0"></b></div><div class="rcpt__r big"><span>Oggi spendi</span><b id="t1"></b></div><div class="rcpt__r"><span>Differenza</span><b id="t2"></b></div><p id="tsum"></p></div></div>
+</div>
+<p class="detail" id="det" aria-live="polite">Ogni prodotto rientra in una categoria dell’Istat. L’aumento è quello della categoria tra novembre 2025 e novembre 2026, non del singolo prodotto in un singolo negozio.</p>
+<div class="ctx"><div><b>74 €</b><span>la spesa a testa per mangiare a casa tra Vigilia e Natale, il 17% più del 2025, secondo Facile.it</span></div><div><b>82 €</b><span>il prezzo medio del pranzo di Natale al ristorante nel 2025, secondo Fipe</span></div><div><b>+5,5%</b><span>l’aumento medio dei prezzi in Italia in un anno, secondo l’Istat</span></div></div>
+<footer class="r-foot"><span>Fonte: Istat, Prezzi al consumo, novembre 2026 (dati provvisori); Fipe-Confcommercio (prezzi dei ristoranti a settembre 2026) e Facile.it, citati da Dissapore; Fipe, Natale 2025</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+R.loadCSV("../data/spesa.csv").then(function(rows){
+var SVG={"panettone": "<svg class='ico' viewBox='0 0 64 64'><path d='M12 40c0-16 9-26 20-26s20 10 20 26z' style='fill:#e9c98f'/><path d='M12 40h40v12H12z' style='fill:var(--blue-3)'/><path d='M12 40c0-16 9-26 20-26s20 10 20 26M12 40h40v12H12z' class='o'/><circle cx='24' cy='30' r='1.800' fill='var(--ink)'/><circle cx='34' cy='24' r='1.800' fill='var(--ink)'/><circle cx='40' cy='33' r='1.800' fill='var(--ink)'/><circle cx='29' cy='35' r='1.800' fill='var(--ink)'/><path d='M20 46h24' style='stroke:var(--blue-5);stroke-width:2'/></svg>", "salumi": "<svg class='ico' viewBox='0 0 64 64'><path d='M8 40c0-10 14-18 30-18 10 0 16 4 16 10s-8 12-24 14c-12 2-22 2-22-6z' style='fill:var(--red-3)' class='o'/><ellipse cx='50' cy='34' rx='5' ry='7' style='fill:var(--red-5)' class='o'/><circle cx='20' cy='36' r='1.500' fill='#fff'/><circle cx='30' cy='31' r='1.500' fill='#fff'/><circle cx='38' cy='38' r='1.500' fill='#fff'/><path d='M8 40l-4 4' class='o'/></svg>", "tortellini": "<svg class='ico' viewBox='0 0 64 64'><ellipse cx='32' cy='42' rx='26' ry='8' style='fill:var(--tip-bg)' class='o'/><g style='fill:#f1d9a0' class='o'><path d='M16 38a8 8 0 1 1 12 2c-3-2-9-2-12-2z'/><path d='M30 34a8 8 0 1 1 12 2c-3-2-9-2-12-2z'/><path d='M38 41a8 8 0 1 1 12 2c-3-2-9-2-12-2z'/></g></svg>", "cappone": "<svg class='ico' viewBox='0 0 64 64'><ellipse cx='30' cy='38' rx='20' ry='13' style='fill:#d99a5b' class='o'/><path d='M46 30l8-8m0 0l3 2m-3-2l-2-3' class='o'/><path d='M44 44l9 6m0 0l1 4m-1-4l4 0' class='o'/><path d='M18 34c4-4 10-5 16-3' style='stroke:#f3cf9f;stroke-width:3;fill:none;stroke-linecap:round'/><ellipse cx='32' cy='52' rx='24' ry='4' style='fill:var(--grey-5)'/></svg>", "pesce": "<svg class='ico' viewBox='0 0 64 64'><path d='M8 32c8-12 26-14 38-4l10-8v24l-10-8C34 46 16 44 8 32z' style='fill:var(--blue-4)' class='o'/><circle cx='18' cy='30' r='2.200' fill='var(--ink)'/><path d='M28 26c2 4 2 8 0 12M34 25c2 5 2 9 0 14' style='stroke:var(--blue-2);stroke-width:2;fill:none'/></svg>", "verdure": "<svg class='ico' viewBox='0 0 64 64'><path d='M26 18L14 52c-1 3 3 4 4 2l16-30z' style='fill:#e67e3a' class='o'/><path d='M27 18c-2-6 0-10 2-12M29 18c2-5 6-7 9-7M28 18c-4-3-9-3-11-1' style='stroke:var(--grey-2);stroke-width:2.500;fill:none;stroke-linecap:round'/><circle cx='44' cy='34' r='8' style='fill:var(--grey-3)' class='o'/><circle cx='50' cy='40' r='7' style='fill:var(--grey-3)' class='o'/><circle cx='40' cy='42' r='7' style='fill:var(--grey-3)' class='o'/><path d='M45 46v8' class='o'/></svg>", "mandarini": "<svg class='ico' viewBox='0 0 64 64'><circle cx='24' cy='38' r='13' style='fill:#f08c2e' class='o'/><circle cx='42' cy='40' r='12' style='fill:#f6a040' class='o'/><path d='M24 25c2-6 8-8 12-6-2 4-7 6-12 6z' style='fill:var(--grey-3)' class='o'/><circle cx='20' cy='35' r='1' fill='#fff'/><circle cx='45' cy='37' r='1' fill='#fff'/></svg>", "noci": "<svg class='ico' viewBox='0 0 64 64'><circle cx='24' cy='36' r='12' style='fill:#b9895a' class='o'/><path d='M24 24v24M17 30c3 2 3 10 0 12M31 30c-3 2-3 10 0 12' class='o'/><ellipse cx='44' cy='40' rx='9' ry='11' style='fill:#c99a63' class='o'/><path d='M44 30v20' class='o'/></svg>", "spumante": "<svg class='ico' viewBox='0 0 64 64'><path d='M28 8h8v10c6 4 8 10 8 16v22H20V34c0-6 2-12 8-16z' style='fill:var(--blue-2)' class='o'/><rect x='22' y='38' width='20' height='12' rx='2' style='fill:var(--tip-bg)' class='o'/><path d='M28 8h8v5h-8z' style='fill:var(--red-3)' class='o'/><circle class='bub' cx='30' cy='6' r='1.600'/><circle class='bub' cx='34' cy='4' r='1.200' style='animation-delay:.6s'/><circle class='bub' cx='32' cy='7' r='1' style='animation-delay:1.200s'/></svg>", "forno": "<svg class='ico' viewBox='0 0 64 64'><rect x='10' y='12' width='44' height='42' rx='4' style='fill:var(--grey-5)' class='o'/><rect x='16' y='24' width='32' height='22' rx='3' style='fill:var(--grey-1)' class='o'/><circle cx='18' cy='17' r='2' class='o'/><circle cx='26' cy='17' r='2' class='o'/><path d='M26 44c-4 0-5-4-3-7 1-2 1-4 1-4 3 1 4 4 4 4s1-2 0-4c4 2 5 6 4 8-1 2-3 3-6 3z' class='flick' style='fill:var(--red-3)'/><path d='M36 44c-3 0-4-3-2-5 1-2 1-3 1-3 2 1 3 3 3 3s1-1 0-3c3 2 4 5 3 6-1 1-2 2-5 2z' class='flick' style='fill:#f6a040;animation-delay:.3s'/></svg>", "luce": "<svg class='ico' viewBox='0 0 64 64'><path d='M4 18c14 12 42 12 56 0' class='o'/><g transform='translate(12 23)'><path d='M0 0v4' class='o'/><path d='M-4 4h8l-1 3h-6z' class='o' style='fill:var(--grey-4)'/><ellipse cx='0' cy='13' rx='5' ry='7' class='blink' style='fill:var(--red-3);animation-delay:0s'/></g><g transform='translate(24 27)'><path d='M0 0v4' class='o'/><path d='M-4 4h8l-1 3h-6z' class='o' style='fill:var(--grey-4)'/><ellipse cx='0' cy='13' rx='5' ry='7' class='blink' style='fill:var(--blue-3);animation-delay:0.4s'/></g><g transform='translate(36 27)'><path d='M0 0v4' class='o'/><path d='M-4 4h8l-1 3h-6z' class='o' style='fill:var(--grey-4)'/><ellipse cx='0' cy='13' rx='5' ry='7' class='blink' style='fill:var(--red-4);animation-delay:0.8s'/></g><g transform='translate(48 24)'><path d='M0 0v4' class='o'/><path d='M-4 4h8l-1 3h-6z' class='o' style='fill:var(--grey-4)'/><ellipse cx='0' cy='13' rx='5' ry='7' class='blink' style='fill:var(--blue-4);animation-delay:0.2s'/></g></svg>", "ristorante": "<svg class='ico' viewBox='0 0 64 64'><circle cx='32' cy='34' r='20' style='fill:var(--tip-bg)' class='o'/><circle cx='32' cy='34' r='13' class='o' style='fill:var(--grey-5)'/><path d='M6 18v12a3 3 0 0 0 3 3v19M6 18v8M10 18v8M12 18v12a3 3 0 0 1-3 3' class='o'/><path d='M58 52V18c-5 2-6 10-6 16h6' class='o'/></svg>"},P={},cart={},order=[],shelf=$("#shelf"),list=$("#list"),ul=$("#items"),det=$("#det");
+rows.forEach(function(r){P[r.Id]={id:r.Id,n:r.Prodotto,c:r.Categoria,v:R.num(r.Variazione),f:r.Fonte}});
+function eur(x){return R.fmt(x,2)+" €"}function sg(v){return (v>0?"+":v<0?"−":"")+R.fmt(Math.abs(v),1)+"%"}
+function tone(v){return v>=10?"hot":v>=5?"warm":v>0?"mild":"flat"}
+rows.forEach(function(r,i){var p=P[r.Id],b=document.createElement("button");b.type="button";b.className="it";b.dataset.id=p.id;b.style.animationDelay=(i*.15)+"s";
+ b.innerHTML="<span class='it__i'>"+SVG[p.id]+"</span><span class='it__n'>"+p.n+"</span><span class='it__v "+tone(p.v)+"'>"+sg(p.v)+"</span>";shelf.appendChild(b);
+ var st=null,gh=null,moved=false;
+ b.addEventListener("pointerdown",function(e){if(e.button)return;st={x:e.clientX,y:e.clientY,id:e.pointerId};moved=false});
+ b.addEventListener("pointermove",function(e){if(!st)return;var dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!moved&&Math.abs(dx)+Math.abs(dy)>8){if(e.pointerType==="touch"&&Math.abs(dy)>Math.abs(dx)){st=null;return}moved=true;try{b.setPointerCapture(st.id)}catch(_){}gh=document.createElement("div");gh.className="ghost";gh.innerHTML=SVG[p.id];document.body.appendChild(gh);list.classList.add("hover")}
+  if(moved){e.preventDefault();gh.style.transform="translate("+(e.clientX-34)+"px,"+(e.clientY-34)+"px) rotate(-8deg)";var rc=list.getBoundingClientRect(),inn=e.clientX>rc.left&&e.clientX<rc.right&&e.clientY>rc.top&&e.clientY<rc.bottom;list.classList.toggle("over",inn)}});
+ function end(e){if(!st)return;if(moved){var rc=list.getBoundingClientRect();if(e.clientX>rc.left&&e.clientX<rc.right&&e.clientY>rc.top&&e.clientY<rc.bottom)add(p.id);gh.remove();list.classList.remove("hover","over")}st=null}
+ b.addEventListener("pointerup",end);b.addEventListener("pointercancel",function(){if(gh)gh.remove();list.classList.remove("hover","over");st=null});
+ b.addEventListener("click",function(){if(!moved)add(p.id)});
+});
+function add(id){var p=P[id];if(cart[id]==null){cart[id]=10;order.push(id)}else cart[id]+=5;
+ var b=shelf.querySelector("[data-id='"+id+"']");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+ var now=10*(1+p.v/100);det.innerHTML="<b>"+p.n+"</b> → "+p.c+": "+sg(p.v)+" in un anno"+(p.f==="Fipe"?" (Fipe, settembre 2026)":"")+". Quello che costava 10 euro oggi ne costa <b>"+R.fmt(now,2)+"</b>."+(p.v>=30?" L’energia è la voce che spinge di più l’inflazione.":p.v<=0?" Qui i prezzi sono fermi.":"");
+ render(id)}
+function render(flash){ul.innerHTML="";var t0=0,t1=0;
+ order.forEach(function(id){var p=P[id],a=cart[id],n=a*(1+p.v/100);t0+=a;t1+=n;var li=document.createElement("li");if(id===flash)li.className="new";
+  li.innerHTML="<span class='li__i'>"+SVG[id]+"</span><span class='li__n'>"+p.n+"<small>"+sg(p.v)+" · "+p.c+"</small></span><span class='step'><button type='button' aria-label='Meno' data-d='-5'>−</button><span>"+R.fmt(a)+" €</span><button type='button' aria-label='Più' data-d='5'>+</button></span><b class='li__now "+tone(p.v)+"'>"+eur(n)+"</b><button type='button' class='x' aria-label='Togli'>×</button>";
+  [].forEach.call(li.querySelectorAll(".step button"),function(s){s.onclick=function(){cart[id]=Math.max(5,Math.min(300,cart[id]+ +s.dataset.d));render()}});
+  li.querySelector(".x").onclick=function(){delete cart[id];order.splice(order.indexOf(id),1);render()};ul.appendChild(li)});
+ $("#drop").classList.toggle("small",order.length>0);$("#rcpt").hidden=!order.length;
+ if(order.length){var d=t1-t0,pc=d/t0*100;$("#t0").textContent=eur(t0);$("#t1").textContent=eur(t1);$("#t2").textContent=(d>=0?"+":"−")+eur(Math.abs(d)).replace(" €"," €")+" ("+sg(pc)+")";
+  $("#tsum").innerHTML=Math.abs(pc-5.5)<.3?"Il tuo carrello sale quanto la media dei prezzi.":pc>5.5?"Il tuo carrello sale <b>più della media</b> dei prezzi (+5,5%).":"Il tuo carrello sale <b>meno della media</b> dei prezzi (+5,5%)."+(cart.forno||cart.luce?"":" Prova ad aggiungere il forno o le luci dell’albero.");
+  var mi=$("#mini");mi.hidden=false;mi.innerHTML="Nel carrello: <b>"+order.length+"</b> prodotti, oggi <b>"+eur(t1)+"</b> ("+sg(pc)+"). La lista è qui sotto ↓";var r=$("#rcpt");r.classList.remove("print");void r.offsetWidth;r.classList.add("print")}
+ if(!order.length)$("#mini").hidden=true;R.scheduleHeight()}
+$("#clear").onclick=function(){cart={};order=[];render()};
+}).catch(function(e){R.fail("#shelf",e)});
+})();
+</script>
+</body>
+</html>
