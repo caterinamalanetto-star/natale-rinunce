@@ -101,3 +101,8 @@
 .art.v3{max-width:480px}.art.v3 .shadow{fill:#2e2a4f;opacity:.12}
 .art .swingarm2{animation:leg .5s ease-in-out infinite alternate}
 .art .steam{stroke:#a9a4b8}
+.art.v4{max-width:480px}.art.v4 .shadow{fill:var(--ink);opacity:.06}
+.art.v4 .snowin{fill:var(--grey-3)}
+.art.v4 text{fill:var(--ink)!important}
+.art.v4 .twinkle{animation:twinkle4 1.6s ease-in-out infinite}
+@keyframes twinkle4{50%{fill:var(--red-4)}}
