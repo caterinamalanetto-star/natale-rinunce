@@ -92,3 +92,9 @@
 .art .swingarm{animation:leg .5s ease-in-out infinite alternate-reverse}
 .art .canestep{animation:cane .7s ease-in-out infinite alternate}@keyframes cane{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
 @media (prefers-reduced-motion:reduce){.art .pass{transform:translateX(120px)}.art .coin,.art .steam,.art .sparkle{opacity:0}}
+.art.v2 .ln{stroke:rgba(0,0,0,.16);stroke-width:1}
+.art.v2 .ln.thick{stroke-width:2.5}
+.art.v2 .floor{fill:var(--grey-5)}
+.art.v2 .shadow{fill:#000;opacity:.08}
+:root[data-theme="dark"] .art.v2 .ln{stroke:rgba(255,255,255,.18)}
+:root[data-theme="dark"] .art.v2 .shadow{fill:#000;opacity:.3}
