@@ -15,6 +15,10 @@
 .side{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:0 4px}.side.dn{transform:scaleY(-1)}
 .s{display:block;cursor:pointer;animation:sit .45s cubic-bezier(.3,1.4,.5,1) both;transition:opacity .3s}.s svg{display:block;width:100%;max-width:26px;height:auto;margin:auto}.s.dim{opacity:.18}
 .side.dn .s svg{transform:scaleY(-1)}
+.s .sd{transform-origin:15px 17px;animation:sdrink 4s ease-in-out infinite}@keyframes sdrink{0%,30%,80%,100%{transform:rotate(0)}45%,65%{transform:rotate(-70deg)}}
+.s .se{transform-origin:15px 17px;animation:seat2 2.4s ease-in-out infinite}@keyframes seat2{0%,25%,100%{transform:rotate(35deg)}50%,62%{transform:rotate(-55deg)}}
+.s .sh{transform-box:fill-box;transform-origin:50% 100%;animation:snod 3s ease-in-out infinite}@keyframes snod{30%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
+.s.dim .sd,.s.dim .se,.s.dim .sh{animation-play-state:paused}
 @keyframes sit{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-items:center;background:var(--grey-5);border-radius:8px;padding:6px 4px;margin:3px 0}
 .plate{display:block;width:62%;aspect-ratio:1;margin:auto;border-radius:50%;background:var(--tip-bg);box-shadow:0 0 0 2px var(--grey-4) inset}
@@ -37,12 +41,15 @@
 var R=Radar,$=function(s){return document.querySelector(s)};
 R.loadCSV("../data/ristoranti.csv").then(function(rows){
 var view=$("#view"),det=$("#det"),cur="Budget",B=rows.filter(function(r){return r.Gruppo==="Budget"}),col=["var(--grey-4)","var(--red)","var(--blue)"];
-function seat(c){return "<svg viewBox='0 0 20 26'><circle cx='10' cy='6' r='5' style='fill:"+c+"'/><path d='M2 25v-8a8 8 0 0 1 16 0v8z' style='fill:"+c+"'/></svg>"}
+function seat(c,i){var a=i%3,arm="";
+ if(a===0)arm="<g class='sd' style='animation-delay:"+(i%7)*.4+"s'><path d='M15 17l5 -3' style='stroke:"+c+";stroke-width:2.500;stroke-linecap:round'/><path d='M18.500 9h4l-.6 3a1.400 1.400 0 0 1 -2.800 0zM20.500 12v2.500' style='fill:var(--tip-bg);stroke:var(--ink);stroke-width:.8'/></g>";
+ else if(a===1)arm="<g class='se' style='animation-delay:"+(i%5)*.3+"s'><path d='M15 17l5 -2' style='stroke:"+c+";stroke-width:2.500;stroke-linecap:round'/><path d='M20 15l3 -6M22 8.500l.5 1.500M23.500 9l.5 1.500' style='stroke:var(--ink);stroke-width:.9;stroke-linecap:round;fill:none'/></g>";
+ return "<svg viewBox='0 0 26 26' style='overflow:visible'><g class='sh' style='animation-delay:"+(i%9)*.35+"s'><circle cx='10' cy='6' r='5' style='fill:"+c+"'/></g><path d='M2 25v-8a8 8 0 0 1 16 0v8z' style='fill:"+c+"'/>"+arm+"</svg>"}
 function budget(){var seats=[];B.forEach(function(r,k){for(var i=0;i<R.num(r.Valore);i++)seats.push(k)});
  var html="<div class='key'>"+B.map(function(r,k){return "<span><i style='background:"+col[k]+"'></i>"+r.Voce+" <b>"+r.Valore+"%</b></span>"}).join("")+"</div><div class='tables'>";
  for(var t=0;t<5;t++){html+="<div class='tab'><div class='side'>";for(var j=0;j<10;j++)html+="<span class='s' data-i='"+(t*20+j)+"'></span>";html+="</div><div class='board'>"+new Array(11).join("<i class='plate'></i>")+"</div><div class='side dn'>";for(j=10;j<20;j++)html+="<span class='s' data-i='"+(t*20+j)+"'></span>";html+="</div></div>"}
  view.innerHTML=html+"</div>";var ss=view.querySelectorAll(".s");
- [].forEach.call(ss,function(s){var i=+s.dataset.i,k=seats[i];s.innerHTML=seat(col[k]);s.dataset.k=k;s.style.animationDelay=(R.reduced?0:i*18)+"ms";s.onclick=function(){pick(k)}});
+ [].forEach.call(ss,function(s){var i=+s.dataset.i,k=seats[i];s.innerHTML=seat(col[k],i);s.dataset.k=k;s.style.animationDelay=(R.reduced?0:i*18)+"ms";s.onclick=function(){pick(k)}});
  [].forEach.call(view.querySelectorAll(".key span"),function(s,k){s.onclick=function(){pick(k)}});
  det.textContent="Tocca un commensale o una voce della legenda. Dati: sondaggio TheFork su oltre 5.000 persone, il 72% delle quali prevede di andare al ristorante durante le feste.";}
 function pick(k){[].forEach.call(view.querySelectorAll(".s"),function(s){s.classList.toggle("dim",+s.dataset.k!==k)});
