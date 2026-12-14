@@ -106,3 +106,5 @@
 .art.v4 text{fill:var(--ink)!important}
 .art.v4 .twinkle{animation:twinkle4 1.6s ease-in-out infinite}
 @keyframes twinkle4{50%{fill:var(--red-4)}}
+.art .tobag{animation:tobag 3.6s ease-in infinite;opacity:0}
+@keyframes tobag{0%{opacity:0;transform:translate(0,0)}10%{opacity:1;transform:translate(10px,-14px)}45%{transform:translate(84px,-34px)}80%{opacity:1;transform:translate(166px,6px)}92%,100%{opacity:0;transform:translate(166px,20px)}}
