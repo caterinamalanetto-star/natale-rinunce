@@ -57,3 +57,38 @@
 @keyframes bub{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
 .ico .blink{animation:blink 1.2s ease-in-out infinite}
 .ico .flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .7s ease-in-out infinite alternate}
+.art .snowin{fill:#fff;animation:snowin 4s linear infinite;opacity:0}
+@keyframes snowin{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(40px);opacity:.6}}
+.art .twinkle{animation:blink 1.6s ease-in-out infinite}
+.art .toast{animation:toast 5s ease-in-out infinite}
+@keyframes toast{0%,55%,100%{transform:rotate(0)}65%,80%{transform:rotate(-28deg)}}
+.art .wave{animation:wavehand 1.2s ease-in-out infinite alternate}
+@keyframes wavehand{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.art .talk{animation:talk 3s ease-in-out infinite}
+@keyframes talk{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(1px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
+.art .talk{transform-box:fill-box;transform-origin:50% 100%}
+.art .steam{fill:none;stroke:var(--grey-3);stroke-width:1.500;stroke-linecap:round;animation:steam 2.4s ease-out infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.art .wag{animation:wag .35s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.art .flap{animation:flap 5s ease-in-out infinite}@keyframes flap{0%,10%{transform:scaleY(1)}22%,85%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+.art .coin{animation:coin 5s ease-in infinite;opacity:0}
+@keyframes coin{0%{opacity:0;transform:translate(0,0)}8%{opacity:1;transform:translate(10px,-24px)}30%{transform:translate(100px,-52px)}48%{opacity:1;transform:translate(202px,-6px)}55%,100%{opacity:0;transform:translate(202px,8px)}}
+.art .thud{transform-box:fill-box;transform-origin:50% 100%;animation:thud 5s ease-in-out infinite}
+@keyframes thud{0%,40%,70%,100%{transform:none}48%{transform:scale(1.03,.97)}54%{transform:none}}
+.art .star{transform-box:fill-box;transform-origin:center;animation:star 2.4s ease-in-out infinite}@keyframes star{50%{transform:scale(1.2) rotate(15deg)}}
+.art .lid{animation:lid 5s ease-in-out infinite}@keyframes lid{0%,30%{transform:translate(0,0) rotate(0)}45%,80%{transform:translate(18px,-18px) rotate(20deg)}95%,100%{transform:translate(0,0) rotate(0)}}
+.art .sparkle{animation:sparkle 5s ease-in-out infinite;opacity:0}@keyframes sparkle{0%,40%{opacity:0}50%,75%{opacity:1}85%,100%{opacity:0}}
+.art .glow{animation:glow 2s ease-in-out infinite}@keyframes glow{50%{fill:#fff3c4}}
+.art .rays{animation:blink 2s ease-in-out infinite}
+.art .dial{animation:turn 1.2s linear infinite}
+.art .pass{animation:pass 15s linear infinite;transform:translateX(-90px)}.art .pass.slow{animation-name:passslow}
+@keyframes pass{0%{transform:translateX(-90px)}33%,100%{transform:translateX(410px)}}
+@keyframes passslow{0%{transform:translateX(-90px)}40%,100%{transform:translateX(410px)}}
+.art .legA{animation:leg .5s ease-in-out infinite alternate}.art .legB{animation:leg .5s ease-in-out infinite alternate-reverse}
+.art .slow .legA,.art .slow .legB{animation-duration:.7s}
+@keyframes leg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.art .bob2{animation:bob2 .5s ease-in-out infinite alternate}@keyframes bob2{to{transform:translateY(-1.500px)}}
+.art .wheel{animation:turn .6s linear infinite}
+.art .swingarm{animation:leg .5s ease-in-out infinite alternate-reverse}
+.art .canestep{animation:cane .7s ease-in-out infinite alternate}@keyframes cane{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.art .pass{transform:translateX(120px)}.art .coin,.art .steam,.art .sparkle{opacity:0}}
