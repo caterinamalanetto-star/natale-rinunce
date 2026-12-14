@@ -108,3 +108,12 @@
 @keyframes twinkle4{50%{fill:var(--red-4)}}
 .art .tobag{animation:tobag 3.6s ease-in infinite;opacity:0}
 @keyframes tobag{0%{opacity:0;transform:translate(0,0)}10%{opacity:1;transform:translate(10px,-14px)}45%{transform:translate(84px,-34px)}80%{opacity:1;transform:translate(166px,6px)}92%,100%{opacity:0;transform:translate(166px,20px)}}
+.art .drink{animation:drink 4.5s ease-in-out infinite}
+@keyframes drink{0%,25%,85%,100%{transform:rotate(0)}40%,70%{transform:rotate(-72deg)}}
+.art .tilt{animation:tilt 4.5s ease-in-out infinite}
+@keyframes tilt{0%,30%,80%,100%{transform:rotate(0)}45%,65%{transform:rotate(-35deg)}}
+.art .eat{animation:eat 2.2s ease-in-out infinite}
+@keyframes eat{0%,100%{transform:rotate(28deg)}20%{transform:rotate(28deg)}50%,62%{transform:rotate(-62deg)}}
+.art .food{animation:food 2.2s linear infinite}@keyframes food{0%,10%{opacity:0}20%,50%{opacity:1}56%,100%{opacity:0}}
+.art .gesture{animation:gesture 1.4s ease-in-out infinite alternate}
+@keyframes gesture{from{transform:rotate(10deg)}to{transform:rotate(-25deg)}}
